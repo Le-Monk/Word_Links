@@ -683,6 +683,9 @@ function loadPuzzle() {
     dom.wordInput.disabled = false;
     dom.submitWordBtn.disabled = false;
     dom.letterHint.textContent = '';
+    dom.letterHint.style.color = 'var(--purple)';
+    dom.wordInput.placeholder = 'Type your answer...';
+    dom.wordInput.classList.remove('bounce-in', 'shake');
     dom.wordInput.focus();
 
     // Build definition choices
@@ -851,10 +854,7 @@ function showPuzzleResult(correct, points, puzzle) {
         `;
     }
 
-    document.getElementById('next-puzzle-btn').addEventListener('click', () => {
-        dom.resultOverlay.classList.remove('active');
-        nextPuzzle();
-    });
+    // Button click handled via event delegation on resultOverlay (see listeners below)
 }
 
 function nextPuzzle() {
@@ -1023,6 +1023,16 @@ dom.wordInput.addEventListener('input', () => {
 dom.extraHintBtn.addEventListener('click', useExtraHint);
 
 dom.skipBtn.addEventListener('click', skipPuzzle);
+
+// Event delegation for the "Next Puzzle" button inside the result overlay
+// (button is created dynamically via innerHTML, so we delegate from the overlay)
+dom.resultOverlay.addEventListener('click', (e) => {
+    const btn = e.target.closest('#next-puzzle-btn');
+    if (btn) {
+        dom.resultOverlay.classList.remove('active');
+        nextPuzzle();
+    }
+});
 
 dom.playAgainBtn.addEventListener('click', startGame);
 
