@@ -589,6 +589,7 @@ const dom = {
     playBtn: $('#play-btn'),
     backBtn: $('#back-btn'),
     streakCount: $('#streak-count'),
+    streakBadge: $('#streak-badge'),
     scoreDisplay: $('#score-display'),
     progressFill: $('#progress-fill'),
     progressText: $('#progress-text'),
